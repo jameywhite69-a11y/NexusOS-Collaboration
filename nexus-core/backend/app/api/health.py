@@ -14,7 +14,7 @@ def health() -> dict[str, object]:
         "status": "ok",
         "ready": True,
         "platform": "NexusOS",
-        "version": "11.3-alpha",
+        "version": "11.4-alpha",
         "pid": os.getpid(),
         "instance_id": INSTANCE_ID,
         "started_at": STARTED_AT,

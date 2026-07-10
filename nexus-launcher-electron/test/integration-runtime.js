@@ -15,7 +15,7 @@ async function main() {
     throw new Error(`Core failed to reach ready: ${JSON.stringify(ready)}`);
   }
   const health = await service.checkHealth();
-  if (!health.nexus || !health.ready || health.data.version !== '11.3-alpha') {
+  if (!health.nexus || !health.ready || health.data.version !== '11.4-alpha') {
     throw new Error(`Unexpected health response: ${JSON.stringify(health)}`);
   }
   const stopped = await service.stop();
