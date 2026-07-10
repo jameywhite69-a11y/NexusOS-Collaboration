@@ -1,0 +1,6 @@
+nexus-core/backend/.venv/
+nexus-core/backend/.pytest_cache/
+nexus-core/backend/**/__pycache__/
+nexus-launcher-electron/node_modules/
+nexus-launcher-electron/*.log
+*.zip

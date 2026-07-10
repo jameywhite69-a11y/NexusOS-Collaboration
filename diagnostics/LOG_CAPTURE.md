@@ -1,8 +1,10 @@
-# Log Capture
+# Log Capture and Diagnostics
 
-v11.2 captures backend stdout/stderr inside the Electron main process.
+NexusOS v11.3 captures Core stdout/stderr as timestamped entries in the Electron process and writes them to the Electron logs directory as `nexus-core.log`.
 
-Next:
-- Save logs to diagnostics ZIP.
-- Add rotating file logs.
-- Include launch bridge logs.
+- The in-memory UI buffer retains the latest 500 entries.
+- The disk log rotates at 2 MiB and retains one previous file.
+- Common authorization, token, API-key, password, and secret patterns are redacted.
+- **Save Diagnostics ZIP** creates a bundle containing a redacted log, health/runtime manifest, and sharing notice.
+
+Always review a diagnostics bundle before sharing it outside the support team.
