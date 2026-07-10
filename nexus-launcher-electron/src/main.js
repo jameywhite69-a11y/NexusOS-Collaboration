@@ -1,102 +1,81 @@
-const { app, BrowserWindow, ipcMain } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain } = require('electron');
 const path = require('path');
-const { spawn } = require('child_process');
-const http = require('http');
+const { CoreService } = require('./core-service');
 
-let coreProcess = null;
-let coreLogs = [];
+let mainWindow = null;
+let coreService = null;
+let allowQuit = false;
 
-function logLine(line) {
-  const text = String(line).trim();
-  if (!text) return;
-  coreLogs.push(text);
-  if (coreLogs.length > 200) coreLogs.shift();
-}
-
-function startCore() {
-  if (coreProcess) {
-    return { status: 'already_running' };
+function backendDirectory() {
+  if (app.isPackaged) {
+    return path.join(process.resourcesPath, 'nexus-core', 'backend');
   }
-
-  const backendDir = path.join(__dirname, '../../nexus-core/backend');
-  const isWin = process.platform === 'win32';
-  const command = isWin ? 'cmd.exe' : 'python';
-  const args = isWin
-    ? ['/c', 'python -m uvicorn app.main:app --reload']
-    : ['-m', 'uvicorn', 'app.main:app', '--reload'];
-
-  coreProcess = spawn(command, args, {
-    cwd: backendDir,
-    shell: false
-  });
-
-  coreProcess.stdout.on('data', d => logLine(d));
-  coreProcess.stderr.on('data', d => logLine(d));
-
-  coreProcess.on('exit', code => {
-    logLine(`Nexus Core exited with code ${code}`);
-    coreProcess = null;
-  });
-
-  return { status: 'starting' };
+  return path.join(__dirname, '../../nexus-core/backend');
 }
 
-function stopCore() {
-  if (!coreProcess) return { status: 'not_running' };
-  coreProcess.kill();
-  coreProcess = null;
-  return { status: 'stopping' };
+function send(channel, payload) {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send(channel, payload);
+  }
 }
 
-function checkHealth() {
-  return new Promise(resolve => {
-    const req = http.get('http://127.0.0.1:8000/health', res => {
-      let data = '';
-      res.on('data', chunk => data += chunk);
-      res.on('end', () => {
-        resolve({ ok: true, statusCode: res.statusCode, body: data });
-      });
+function registerIpc() {
+  ipcMain.handle('core:start', () => coreService.start());
+  ipcMain.handle('core:stop', () => coreService.stop());
+  ipcMain.handle('core:restart', () => coreService.restart());
+  ipcMain.handle('core:status', () => coreService.snapshot());
+  ipcMain.handle('core:logs', () => ({ logs: coreService.logs() }));
+  ipcMain.handle('diagnostics:export', async () => {
+    const result = await dialog.showSaveDialog(mainWindow, {
+      title: 'Save NexusOS diagnostics',
+      defaultPath: `NexusOS-diagnostics-${new Date().toISOString().slice(0, 10)}.zip`,
+      filters: [{ name: 'ZIP archive', extensions: ['zip'] }]
     });
-    req.on('error', err => resolve({ ok: false, error: err.message }));
-    req.setTimeout(1200, () => {
-      req.destroy();
-      resolve({ ok: false, error: 'timeout' });
-    });
+    if (result.canceled || !result.filePath) return { status: 'canceled' };
+    return coreService.exportDiagnostics(result.filePath);
   });
 }
 
 function createWindow() {
-  const win = new BrowserWindow({
+  mainWindow = new BrowserWindow({
     width: 1320,
     height: 860,
-    title: 'NexusOS Launcher v11.2 Alpha',
+    minWidth: 980,
+    minHeight: 680,
+    title: 'NexusOS Launcher v11.3 Alpha',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
-      nodeIntegration: false
+      nodeIntegration: false,
+      sandbox: true
     }
   });
-  win.loadFile(path.join(__dirname, '../public/index.html'));
+
+  mainWindow.loadFile(path.join(__dirname, '../public/index.html'));
+  mainWindow.webContents.once('did-finish-load', () => {
+    send('core:status-changed', coreService.snapshot());
+    coreService.start();
+  });
 }
 
-ipcMain.handle('core-start', async () => startCore());
-ipcMain.handle('core-stop', async () => stopCore());
-ipcMain.handle('core-health', async () => checkHealth());
-ipcMain.handle('core-logs', async () => ({ logs: coreLogs }));
-
-ipcMain.handle('launch-studioos', async () => {
-  return {
-    status: 'planned',
-    message: 'v11.3 target: execute signed StudioOS bridge after validation.'
-  };
+app.whenReady().then(() => {
+  coreService = new CoreService({
+    backendDir: backendDirectory(),
+    logDir: app.getPath('logs')
+  });
+  coreService.on('status', status => send('core:status-changed', status));
+  coreService.on('log', entry => send('core:log', entry));
+  registerIpc();
+  createWindow();
 });
 
-app.whenReady().then(createWindow);
-
-app.on('before-quit', () => {
-  if (coreProcess) {
-    try { coreProcess.kill(); } catch {}
-  }
+app.on('before-quit', event => {
+  if (allowQuit || !coreService || !coreService.isOwnedProcessRunning()) return;
+  event.preventDefault();
+  coreService.stop().finally(() => {
+    allowQuit = true;
+    app.quit();
+  });
 });
 
 app.on('window-all-closed', () => {

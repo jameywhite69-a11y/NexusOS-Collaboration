@@ -1,13 +1,19 @@
 {
   "name": "nexus-launcher-electron",
-  "version": "11.2.0-alpha",
+  "version": "11.3.0-alpha",
   "private": true,
   "main": "src/main.js",
+  "engines": {
+    "node": ">=24 <25"
+  },
   "scripts": {
     "start": "electron .",
-    "dev": "electron ."
+    "dev": "electron .",
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/core-service.js && node --check public/renderer.js",
+    "test": "node --test test/*.test.js",
+    "validate": "npm run check && npm test"
   },
-  "dependencies": {
-    "electron": "latest"
+  "devDependencies": {
+    "electron": "43.1.0"
   }
 }
