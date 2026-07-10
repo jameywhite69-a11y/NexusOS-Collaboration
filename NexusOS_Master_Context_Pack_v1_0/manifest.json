@@ -1,0 +1,169 @@
+{
+  "pack_name": "NexusOS Master Context Pack",
+  "version": "1.0",
+  "prepared_date": "2026-07-09",
+  "company": "Nexus Software Systems LLC",
+  "founder": "Jamey White",
+  "files": [
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug.md",
+      "size_bytes": 176,
+      "sha256": "231e1fadfd4e247ef7c77cc69c685c2cac2a235e4ac6a387f925855f39bffb46"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature.md",
+      "size_bytes": 186,
+      "sha256": "24cfea011b0d4ff1a6c6cf11dfd5931d12affc29d91a7b8da9412d26985cac41"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 263,
+      "sha256": "790e6016d3b494ab30fde58513a4aa10976f4251742b7d8e55b6a4fdb98448ab"
+    },
+    {
+      "path": "00_READ_ME_FIRST.md",
+      "size_bytes": 1109,
+      "sha256": "17aebf5d795e6cb6265c20ff88bef4196f80c6b2858303515b7866b00d987c3a"
+    },
+    {
+      "path": "01_NEXUSOS_MASTER_CONTEXT.md",
+      "size_bytes": 2158,
+      "sha256": "424beff2d1e2e17cfd177fbc9945ecbc9ca941352594c4c05b3f8e0cdb171ee7"
+    },
+    {
+      "path": "02_CURRENT_REALITY_STATUS.md",
+      "size_bytes": 1827,
+      "sha256": "4910b0b1debf101450c70346031876179c6a4fb0a9929640a20e59ce51ab035a"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "size_bytes": 323,
+      "sha256": "9ae44680beacb13da547345691a7c8e2b8dc6262a61ad051b884ff2a48238734"
+    },
+    {
+      "path": "CODEOWNERS",
+      "size_bytes": 202,
+      "sha256": "a8742ddcf658a62a3c8d69a613e51420c561ddbbd8857ceef76f3116afc45aa6"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "size_bytes": 290,
+      "sha256": "0bd18bbc22b8deee252bab564084da642f4a71e6a8950a4c6124c62ffc296f07"
+    },
+    {
+      "path": "docs/adr/ADR-0001-PLATFORM_CORE_OWNERSHIP.md",
+      "size_bytes": 507,
+      "sha256": "c4de98d229a73b0b1677f0daf7febeb3d0ad8557bb60b898a5f937cd041b5a7c"
+    },
+    {
+      "path": "docs/adr/ADR-0002-SINGLE_SOURCE_OF_TRUTH.md",
+      "size_bytes": 392,
+      "sha256": "5bca820932a974590778c63041463f33717b5cfbf0def426a73c56f1c64b3346"
+    },
+    {
+      "path": "docs/adr/ADR-0003-INITIAL_MONOREPO.md",
+      "size_bytes": 516,
+      "sha256": "4e0ad747446537cbfba0409135b7c0f3f2a588940333ddac9c4ed0445549c46d"
+    },
+    {
+      "path": "docs/architecture/PLATFORM_ARCHITECTURE.md",
+      "size_bytes": 1012,
+      "sha256": "ebb315bbcbb32c1895e99a959c1d24e06abc3ad98f8ddbdf88e38f494bfcb03e"
+    },
+    {
+      "path": "docs/business/BUSINESS_BRAND_IP.md",
+      "size_bytes": 729,
+      "sha256": "66facb0a210626a509ffafa7c006cd6cd3c04486ac38afe2700c6bc7e51d9e53"
+    },
+    {
+      "path": "docs/collaboration/HANDOFF_TEMPLATE.md",
+      "size_bytes": 249,
+      "sha256": "397db28a4264429ccbe2b8efcf00963f2f5a5285d5bb8be4bffa04c2549152d2"
+    },
+    {
+      "path": "docs/collaboration/OTHER_AI_IMPORT_GUIDE.md",
+      "size_bytes": 793,
+      "sha256": "5f9e8bbc90cc4db606f7143dbbc80654df7361305ef66002bf1d14a22b42c4d6"
+    },
+    {
+      "path": "docs/collaboration/SHARED_CHATGPT_PROJECT_SETUP.md",
+      "size_bytes": 1047,
+      "sha256": "25a38a7de212061f6409b974b6b22be4a6d9e9e20848a3a02926f7c52ff11c85"
+    },
+    {
+      "path": "docs/engineering/AI_COLLABORATION_INSTRUCTIONS.md",
+      "size_bytes": 1668,
+      "sha256": "47d924eec9ba0c237bbc0a04f567987977938dc5a36a9181d17b870f5644ce37"
+    },
+    {
+      "path": "docs/engineering/ENGINEERING_STANDARDS.md",
+      "size_bytes": 834,
+      "sha256": "ef4202c264d56e53a9771137d0917f9a812cc3c723c01a5df174b5aec10dec92"
+    },
+    {
+      "path": "docs/onboarding/COLLABORATOR_ONBOARDING.md",
+      "size_bytes": 653,
+      "sha256": "8ed0b71c3edf0b6691b6988e6d07fd3a0f9bb80082d67a935400f21402ba461d"
+    },
+    {
+      "path": "docs/product/PRODUCT_FAMILY.md",
+      "size_bytes": 905,
+      "sha256": "24ef40426b740f3c6add31e818341ce5185d8e7515218f155b3af97374a5e3f9"
+    },
+    {
+      "path": "docs/roadmap/LONG_TERM_ROADMAP.md",
+      "size_bytes": 772,
+      "sha256": "716d402bcdeae0d6487253e9e8161d840a57ffa1d7e0c0681ee2e8419b18aae0"
+    },
+    {
+      "path": "docs/roadmap/NEXT_90_DAYS.md",
+      "size_bytes": 1288,
+      "sha256": "b991bff3cf2a799d0d8d7dec9fddf844f33b616befcfbe05b5ad481e8bf681b3"
+    },
+    {
+      "path": "docs/roadmap/OPEN_QUESTIONS_AND_RISKS.md",
+      "size_bytes": 1121,
+      "sha256": "4966fd14b1e0fcd575da8d4f44dfe87eea1a3d9213e0ea9852e3c40662d1e062"
+    },
+    {
+      "path": "reference_artifacts/ARTIFACT_INDEX.md",
+      "size_bytes": 868,
+      "sha256": "78ca9d3da846977a82c02009bc489fe6afde1e88a72b2c2b1708648a50e86847"
+    },
+    {
+      "path": "reference_artifacts/Family_Investor_Portfolio_Expanded_v3.docx",
+      "size_bytes": 615448,
+      "sha256": "47d709b336998b9ebd47e2e503c4ce42fcb39621f27e2436f6474d299a018a26"
+    },
+    {
+      "path": "reference_artifacts/Investor_Portal_PhaseI_Identity_Sessions.zip",
+      "size_bytes": 608622,
+      "sha256": "66e9dc4d2b0e4d542e3cff98757d7cf6b9b7aec73c61b3c1656b3107650e6d4e"
+    },
+    {
+      "path": "reference_artifacts/NexusOS_v11_2_Electron_Managed_Backend.zip",
+      "size_bytes": 11600,
+      "sha256": "d9ddbd946be4cb5ac372e8dc94e060c986d76f68bddde7533b7095112f501567"
+    },
+    {
+      "path": "reference_artifacts/Nexus_Software_Systems_Logo.png",
+      "size_bytes": 573277,
+      "sha256": "d876ab51809e27770eabdad1f3378b728cd02f931162aa032f9cca29d0b2bea1"
+    },
+    {
+      "path": "reference_artifacts/StudioOS_v17_3_GitHub_API_Integration.zip",
+      "size_bytes": 7725,
+      "sha256": "6bbee78fbda8e27a4129336661c7870b41bb1c7a559962fda31810201e2989be"
+    },
+    {
+      "path": "scripts/init_repo.ps1",
+      "size_bytes": 396,
+      "sha256": "76d396bdd602321f38ac619691a5481e9638d85d421e8abe393cd22018f82bbf"
+    },
+    {
+      "path": "scripts/validate_pack.ps1",
+      "size_bytes": 428,
+      "sha256": "152fccf1b5e7c0477483805f40d03b26b5ec8c04d4a8bda7e6ed018c625ccec3"
+    }
+  ]
+}

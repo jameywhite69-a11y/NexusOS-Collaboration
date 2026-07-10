@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.db
+.env
+
+# Node
+node_modules/
+.next/
+dist/
+build/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets and certificates
+*.key
+*.pem
+*.pfx
+*.p12
+secrets/
+credentials/
+
+# Generated packages
+*.msi
+*.exe
+*.appx
+*.msix

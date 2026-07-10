@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>NexusOS Launcher v11.2 Alpha</title>
+<style>
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#eef2f7;color:#111827}
+.shell{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+aside{background:#111827;color:white;padding:24px}
+h1{font-family:Georgia,serif;font-size:40px;margin:0}
+.workspace{padding:32px}
+.card{background:white;border:1px solid #d1d5db;border-radius:14px;padding:20px;margin:12px 0;box-shadow:0 10px 30px rgba(15,23,42,.08)}
+button{background:#2563eb;color:white;border:0;border-radius:8px;padding:11px 14px;font-weight:800;margin:4px}
+button.secondary{background:#374151}
+button.danger{background:#dc2626}
+pre{white-space:pre-wrap;max-height:280px;overflow:auto;background:#0f172a;color:#e5e7eb;padding:14px;border-radius:10px}
+.status{font-weight:800}
+</style>
+</head>
+<body>
+<main class="shell">
+  <aside>
+    <h1>NexusOS</h1>
+    <p>Launcher v11.2 Alpha</p>
+    <button onclick="startCore()">Start Core</button>
+    <button class="secondary" onclick="checkCore()">Check Health</button>
+    <button class="danger" onclick="stopCore()">Stop Core</button>
+    <button onclick="loadLogs()">View Logs</button>
+  </aside>
+  <section class="workspace">
+    <div class="card">
+      <h2>Electron Managed Backend</h2>
+      <p class="status" id="status">Core status unknown.</p>
+      <pre id="output">Ready.</pre>
+    </div>
+    <div class="card">
+      <h2>Applications</h2>
+      <p>StudioOS bridge remains protected until signed path validation is added.</p>
+      <button onclick="launchStudioOS()">Launch StudioOS</button>
+    </div>
+  </section>
+</main>
+<script>
+async function startCore(){
+  const result = await window.nexusDesktop.startCore();
+  document.getElementById('output').textContent = JSON.stringify(result,null,2);
+  document.getElementById('status').textContent = 'Starting Nexus Core...';
+  setTimeout(checkCore, 1800);
+}
+async function stopCore(){
+  const result = await window.nexusDesktop.stopCore();
+  document.getElementById('output').textContent = JSON.stringify(result,null,2);
+  document.getElementById('status').textContent = 'Core stop requested.';
+}
+async function checkCore(){
+  const result = await window.nexusDesktop.coreHealth();
+  document.getElementById('output').textContent = JSON.stringify(result,null,2);
+  document.getElementById('status').textContent = result.ok ? 'Nexus Core is running.' : 'Nexus Core is not reachable.';
+}
+async function loadLogs(){
+  const result = await window.nexusDesktop.coreLogs();
+  document.getElementById('output').textContent = result.logs.join('\n') || 'No logs yet.';
+}
+async function launchStudioOS(){
+  const result = await window.nexusDesktop.launchStudioOS();
+  alert(JSON.stringify(result,null,2));
+}
+</script>
+</body>
+</html>

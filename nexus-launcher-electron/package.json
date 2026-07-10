@@ -1,0 +1,13 @@
+{
+  "name": "nexus-launcher-electron",
+  "version": "11.2.0-alpha",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron ."
+  },
+  "dependencies": {
+    "electron": "latest"
+  }
+}
