@@ -1,6 +1,9 @@
 @echo off
+setlocal
 cd /d "%~dp0..\nexus-core\backend"
-python -m venv .venv
+if not exist ".venv\Scripts\python.exe" (
+  echo NexusOS Core environment is missing. Run setup_dev.bat first.
+  exit /b 1
+)
 call .venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload
+python -m app.service_runner
