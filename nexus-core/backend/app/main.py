@@ -3,13 +3,13 @@ from fastapi.responses import HTMLResponse, Response
 
 from app.api.health import router as health_router
 
-app = FastAPI(title="NexusOS Core API", version="11.3-alpha")
+app = FastAPI(title="NexusOS Core API", version="11.4-alpha")
 
 
 @app.get("/", response_class=HTMLResponse)
 def home() -> str:
     return (
-        "<h1>NexusOS Core API v11.3</h1>"
+        "<h1>NexusOS Core API v11.4</h1>"
         "<p>Status: Running</p>"
         "<p><a href='/health'>Health</a> | <a href='/docs'>Docs</a></p>"
     )

@@ -12,7 +12,11 @@ contextBridge.exposeInMainWorld('nexusDesktop', {
   restartCore: () => ipcRenderer.invoke('core:restart'),
   coreStatus: () => ipcRenderer.invoke('core:status'),
   coreLogs: () => ipcRenderer.invoke('core:logs'),
+  listApplications: () => ipcRenderer.invoke('apps:list'),
+  launchApplication: id => ipcRenderer.invoke('apps:launch', id),
+  stopApplication: id => ipcRenderer.invoke('apps:stop', id),
   exportDiagnostics: () => ipcRenderer.invoke('diagnostics:export'),
   onCoreStatus: callback => subscribe('core:status-changed', callback),
-  onCoreLog: callback => subscribe('core:log', callback)
+  onCoreLog: callback => subscribe('core:log', callback),
+  onApplicationStatus: callback => subscribe('apps:status-changed', callback)
 });

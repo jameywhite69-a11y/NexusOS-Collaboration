@@ -308,12 +308,13 @@ class CoreService extends EventEmitter {
     return this.start();
   }
 
-  async exportDiagnostics(outputPath) {
+  async exportDiagnostics(outputPath, bridgeLogPath = null) {
     const runtime = this.resolveRuntime();
     if (runtime.kind !== 'python') {
       return { status: 'failed', error: 'Diagnostics export requires the Python runtime in this alpha build.' };
     }
     const args = ['-m', 'app.diagnostics', '--output', outputPath, '--log', this.logFile];
+    if (bridgeLogPath) args.push('--bridge-log', bridgeLogPath);
     return new Promise(resolve => {
       const child = this.spawn(runtime.command, args, {
         cwd: this.backendDir,
